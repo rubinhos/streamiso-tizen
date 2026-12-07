@@ -87,6 +87,11 @@ developer mode, connect it with `sdb connect`, and in **Certificate Manager** cr
 distributor certificate of the one you have, with that TV connected so its DUID is added. Then package again and install
 with that TV's device name.
 
+**Updating:** install the new `.wgt` over the old one, signed with the same author certificate. If the install fails with
+error 118 (`Author certificate not match`), the package was signed with another profile than the installed app, for
+example the profile made for another TV. Package it with the profile the app was first installed with, or uninstall the
+app from the TV first (this erases its settings: address and API key).
+
 ### 6. Open the app
 
 Open **StreamISO** in **Apps**. The first screen asks for:
