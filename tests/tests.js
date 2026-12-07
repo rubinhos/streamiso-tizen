@@ -36,6 +36,11 @@
       })();
     });
   }
+  // Like until, but answers true or false instead of failing: for checks of the focus, which the stream page takes
+  // now and then and the app takes back within half a second, so a single look could land in between.
+  function eventually(test, ms) {
+    return until(test, "", ms || 1500).then(function () { return true; }, function () { return false; });
+  }
 
   function post(path, body) {
     return fetch(path, { method: "POST", body: JSON.stringify(body || {}) }).then(function (r) { return r.json(); });
@@ -362,9 +367,7 @@
         return press("back");
       }).then(function () {
         check("Back opens the bar", shown("bar"));
-        // The stream page may hold the focus for a moment; the app takes it back within half a second.
-        return until(function () { return active().id === "btn-toggle"; }, "Pause or Play", 1500)
-          .then(function () { return true; }, function () { return false; });
+        return eventually(function () { return active().id === "btn-toggle"; });
       }).then(function (onToggle) {
         check("the bar focuses Pause or Play", onToggle, active().id);
         return press("right");
@@ -436,7 +439,9 @@
       }).then(function () {
         return until(function () { return shown("pop"); }, "the subtitles list");
       }).then(function () {
-        check("the list has the focus", active().parentElement.id === "pop-list", active().tagName);
+        return eventually(function () { return active().parentElement.id === "pop-list"; });
+      }).then(function (inList) {
+        check("the list has the focus", inList, active().tagName);
         check("id -1 reads Off", active().textContent === "Off", active().textContent);
         return press("down");
       }).then(function () {
@@ -591,7 +596,9 @@
       }).then(function () {
         return press("up");
       }).then(function () {
-        check("up from the buttons reaches the progress line", active().id === "progress", active().outerHTML.slice(0, 90));
+        return eventually(function () { return active().id === "progress"; });
+      }).then(function (onLine) {
+        check("up from the buttons reaches the progress line", onLine, active().outerHTML.slice(0, 90));
         return clearLog();
       }).then(function () {
         var before = parseInt($("progress-fill").style.width, 10);
@@ -607,10 +614,7 @@
         var seeks = log.filter(function (e) { return e.action === "seek"; });
         check("one seek is sent when the presses stop", seeks.length === 1, seeks);
         check("the seek went 30 s ahead", seeks.length === 1 && seeks[0].value >= 2560 && seeks[0].value < 2590, seeks);
-        // The stream page still takes the focus now and then, and the app takes it back within half a second,
-        // so a single look could land in between.
-        return until(function () { return active().id === "progress"; }, "the focus on the line", 1500)
-          .then(function () { return true; }, function () { return false; });
+        return eventually(function () { return active().id === "progress"; });
       }).then(function (onLine) {
         check("left and right do not leave the line", onLine, active().id);
         return clearLog();
