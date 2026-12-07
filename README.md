@@ -23,7 +23,7 @@ the video route is chosen by what the engine can do, not by the model:
 | Model year | Tizen | Engine | Video route | Status |
 |---|---|---|---|---|
 | 2020 | 5.5 | Chromium M69 | Built-in client | Tested |
-| 2021 (for example AU8000) | 6.0 | Chromium M76 | Built-in client | Expected to work, not tested |
+| 2021 (for example AU8000) | 6.0 | Chromium M76 | Built-in client | Tested |
 | 2022 and later | 6.5+ | Chromium M85+ | Neko page in an iframe | Expected to work, not tested |
 
 Older TVs have not been tried.
@@ -86,6 +86,11 @@ If the install fails with error 1010, check the certificate.
 developer mode, connect it with `sdb connect`, and in **Certificate Manager** create a new profile, or edit the
 distributor certificate of the one you have, with that TV connected so its DUID is added. Then package again and install
 with that TV's device name.
+
+**Updating:** install the new `.wgt` over the old one, signed with the same author certificate. If the install fails with
+error 118 (`Author certificate not match`), the package was signed with another profile than the installed app, for
+example the profile made for another TV. Package it with the profile the app was first installed with, or uninstall the
+app from the TV first (this erases its settings: address and API key).
 
 ### 6. Open the app
 
