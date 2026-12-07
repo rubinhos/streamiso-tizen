@@ -23,7 +23,7 @@ the video route is chosen by what the engine can do, not by the model:
 | Model year | Tizen | Engine | Video route | Status |
 |---|---|---|---|---|
 | 2020 | 5.5 | Chromium M69 | Built-in client | Tested |
-| 2021 (for example AU8000) | 6.0 | Chromium M76 | Built-in client | Expected to work, not tested |
+| 2021 (for example AU8000) | 6.0 | Chromium M76 | Built-in client | Tested |
 | 2022 and later | 6.5+ | Chromium M85+ | Neko page in an iframe | Expected to work, not tested |
 
 Older TVs have not been tried.
