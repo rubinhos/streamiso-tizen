@@ -362,7 +362,11 @@
         return press("back");
       }).then(function () {
         check("Back opens the bar", shown("bar"));
-        check("the bar focuses Pause or Play", active().id === "btn-toggle", active().id);
+        // The stream page may hold the focus for a moment; the app takes it back within half a second.
+        return until(function () { return active().id === "btn-toggle"; }, "Pause or Play", 1500)
+          .then(function () { return true; }, function () { return false; });
+      }).then(function (onToggle) {
+        check("the bar focuses Pause or Play", onToggle, active().id);
         return press("right");
       }).then(actions).then(function (log) {
         check("arrows do not reach the DVD while the bar is open", !hasAction(log, "nav"), log);
@@ -581,6 +585,9 @@
         return sleep(1200);
       }).then(function () {
         return press("info");  // a DVD starts with the bar closed (Back would be Return in the film)
+      }).then(function () {
+        // Up before the bar has its focus would go nowhere, and the stream page may hold the focus for a moment.
+        return until(function () { return shown("bar") && $("bar").contains(active()); }, "the focus in the bar", 3000);
       }).then(function () {
         return press("up");
       }).then(function () {
